@@ -141,10 +141,4 @@ Planned improvements:
 - Region-based screen capture.
 - Pass/fail status and notes per test case in the Word report.
 
-## Contributing
 
-This is an internal team tool. If you have an idea or find a bug, raise it with the maintainer or open an issue.
-
-## Maintainer
-
-[nakka-Girish](https://github.com/nakka-Girish)
