@@ -2,7 +2,7 @@
 
 A lightweight desktop tool that speeds up test evidence collection. Load your test cases from Excel, capture and annotate screenshots for each one, and generate a Word report in a single click.
 
-> **Internal tool.** This project is used by our team to cut down the manual work of documenting test execution. It is not a published package, so don't expect stars or downloads.
+> **Internal tool.** This project is developed by me and used by my teams in company to cut down the manual work of documenting test execution. 
 
 ---
 
