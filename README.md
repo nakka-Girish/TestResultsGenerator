@@ -46,8 +46,7 @@ If the ID and description columns can't be found by name, the first two columns 
 If a Story ID column exists, the first non-empty value is used as the Jira ID in the report title and file names. Otherwise Jira_ID is used.
 Rows with an empty ID or description are skipped.
 
-**
-Requirements**
+**Requirements**
 
 Python 3.10 or later
 Tkinter (included with the standard Python installers for Windows and macOS)
@@ -60,22 +59,27 @@ cd TestResultsGenerator
 
 # optional but recommended
 python -m venv v
+
 # Windows:
 v\Scripts\activate
+
 # macOS / Linux:
 source v/bin/activate
 
+**Installation**
+bash
 pip install -r requirements.txt
 Usage
 bash
 python app.py
 Output
-Screenshots: temp_screenshots/TestResults-<Jira ID>_<YYYYMMDD_HHMMSS>/, named <TC#>_<HHMMSS>.png
-Report: a Word document saved wherever you choose, with default name Test_Results_<Jira ID>.docx
+Output	Location / name
+Screenshots	temp_screenshots/TestResults-<Jira ID>_<YYYYMMDD_HHMMSS>/, named <TC#>_<HHMMSS>.png
+Word report	Saved wherever you choose; default name Test_Results_<Jira ID>.docx
 
 In the report, each test case appears as its ID and description, followed by its screenshots (6 inches wide). Test cases with no screenshots keep a blank space so they are easy to spot.
 
-Project structure
+**Project structure**
 TestResultsGenerator/
 ├── app.py                      # Entry point; launches the Tkinter window
 ├── test_results_generator.py   # Main UI and workflow logic
@@ -84,23 +88,29 @@ TestResultsGenerator/
     ├── excel_loader.py         # Reads test cases from Excel
     ├── screenshot_handler.py   # Screen capture, annotation, saving
     └── word_generator.py       # Builds the Word report
-Dependencies
+    
+**Dependencies**
 Package	Used for
 pandas, openpyxl	Reading the Excel file
 pillow	Screen capture and image annotation
 python-docx	Generating the Word report
+
 Troubleshooting
-Failed to load Excel. Use an .xlsx file. Older .xls files need the extra xlrd package, which isn't in requirements.txt (pip install xlrd).
-Screenshot looks blurry on Windows. The app enables DPI awareness automatically on Windows; make sure you run it with python app.py.
-No screenshots in the report. Screenshots are matched to test cases by ID. Make sure you captured them while the right test case was selected, and that the report is generated from the same session.
-Alt+C does nothing. Click the tool window once to give it focus. The shortcut works only while the tool window is active. The on-screen capture button always works.
+Problem	Fix
+Failed to load Excel	Use an .xlsx file. Older .xls files need the extra xlrd package, which isn't in requirements.txt (pip install xlrd).
+Screenshot looks blurry on Windows	The app enables DPI awareness automatically on Windows; make sure you run it with python app.py.
+No screenshots in the report	Screenshots are matched to test cases by ID. Make sure you captured them while the right test case was selected, and that the report is generated from the same session.
+Alt+C does nothing	Click the tool window once to give it focus. The shortcut works only while the tool window is active. The on-screen capture button always works.
 Current limitations
 Captures the whole screen, not a selected region.
 A person still performs every test step; the tool only documents the results.
 Screenshots are stored in temp_screenshots/, which is excluded from git along with *.docx.
-Roadmap
 
-Planned improvements:
+**Roadmap**
+ Claude + Playwright integration: read test cases, execute the steps in a browser, capture evidence automatically, and record pass/fail results in the report.
+ Region-based screen capture.
+ Pass/fail status and notes per test case in the Word report.
+ .xls support (add xlrd to requirements.txt).
 
 Claude + Playwright integration. Let Claude read the test cases, execute the steps in a browser through Playwright, capture the evidence automatically, and record pass/fail results in the report.
 Region-based screen capture.
